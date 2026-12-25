@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vasudev Varma portfolio</title>
+<meta name="claude:search" content="A bold, playful single-page portfolio for Vasudev Varma, a senior software engineer focused on test automation (Selenium, Java, Rest Assured) in Bangalore. It has an animated hero with typing text, a live test-run terminal, project cards that tilt on hover, a tools marquee, a timeline and a contact section, with a custom cursor and animated background shapes. ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: chunky sticker-style cards on a lilac canvas of drifting shapes, one big type moment per section. */
+:root{
+  --bg:#F1EEFF; --ink:#14102B; --pink:#FF3D81; --lime:#C6F432; --blue:#3D5AFE; --sun:#FFD23F; --card:#FFFFFF;
+  --display:'Bricolage Grotesque','Arial Black',system-ui,sans-serif;
+  --body:'DM Sans',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background-color:#07060F;background-image:linear-gradient(180deg,#05040D 0%,#0D0A2A 38%,#26104A 68%,#5A1A66 88%,#9B2A6B 100%);background-attachment:fixed;color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.55;overflow-x:hidden}
+h1,h2,h3{font-family:var(--display);line-height:1.02;margin:0;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="cursor-dot" aria-hidden="true"></div>
+<div id="cursor-ring" aria-hidden="true"><span></span></div>
+<div id="progress" aria-hidden="true"></div>
+<div class="vert" aria-hidden="true">QUALITY ASSURANCE // TEST AUTOMATION // CONTINUOUS TESTING</div>
+
+<style>
+#bg,#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#bg{z-index:0}
+#fx{z-index:90}
+#progress{position:fixed;top:0;left:0;height:5px;width:0;background:linear-gradient(90deg,var(--pink),var(--sun),var(--lime));z-index:100}
+#cursor-dot,#cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:95;opacity:0;transition:opacity .2s}
+#cursor-dot{width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--ink)}
+#cursor-ring{width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;transition:width .25s,height .25s,margin .25s,background .25s,opacity .2s}
+#cursor-ring span{font:700 11px var(--mono);opacity:0;color:var(--ink);transition:opacity .2s}
+#cursor-ring.big{width:84px;height:84px;margin:-42px 0 0 -42px;background:var(--lime);border-color:var(--ink)}
+#cursor-ring.big span{opacity:1}
+#cursor-ring.small{width:22px;height:22px;margin:-11px 0 0 -11px;background:var(--pink);border-color:var(--pink)}
+.has-cursor,.has-cursor *{cursor:none!important}
+.has-cursor #cursor-dot,.has-cursor #cursor-ring{opacity:1}
+main,footer{position:relative;z-index:1}
+section[id]{scroll-margin-top:80px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+section{padding:clamp(64px,10vw,120px) 0}
+.reveal{transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .reveal:not(.in){opacity:0;transform:translateY(42px) rotate(1deg)}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+.tag{display:inline-block;font:700 13px var(--mono);letter-spacing:.04em;background:var(--ink);color:var(--lime);padding:6px 12px;border-radius:99px}
+.btn{display:inline-flex;align-items:center;gap:10px;font:700 17px var(--body);text-decoration:none;border:3px solid var(--ink);background:var(--pink);color:var(--ink);padding:14px 26px;border-radius:99px;box-shadow:5px 5px 0 var(--ink);transition:box-shadow .15s,background .2s;cursor:pointer}
+.btn:hover{box-shadow:8px 8px 0 var(--ink)}
+.btn:active{box-shadow:2px 2px 0 var(--ink)}
+.btn.alt{background:var(--card)}
+.btn.lime{background:var(--lime)}
+.magnetic{will-change:transform}
+</style>
+
+<header>
+<style>
+.nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:6px;background:var(--card);border:3px solid var(--ink);border-radius:99px;padding:6px 6px 6px 18px;box-shadow:4px 4px 0 var(--ink);max-width:calc(100% - 24px)}
+.nav .logo{font:800 20px var(--display);text-decoration:none;margin-right:10px;white-space:nowrap}
+.nav .logo i{font-style:normal;color:var(--pink)}
+.nav a.l{font-weight:700;font-size:15px;text-decoration:none;padding:8px 14px;border-radius:99px;transition:background .2s}
+.nav a.l:hover{background:var(--lime)}
+.nav .btn{font-size:15px;padding:8px 18px;box-shadow:none;border-width:2px;background:var(--sun)}
+@media (max-width:720px){.nav a.l{display:none}}
+</style>
+<nav class="nav" aria-label="Main">
+  <a class="logo" href="#top">vasudev<i>.</i>test</a>
+  <a class="l" href="#work">Work</a>
+  <a class="l" href="#skills">Toolbox</a>
+  <a class="l" href="#path">Path</a>
+  <a class="btn magnetic" href="#contact">Hire me</a>
+</nav>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero" style="padding-top:clamp(120px,16vw,170px)">
+<style>
+.hero .grid{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(46px,8.2vw,104px);font-weight:800;letter-spacing:-.03em;margin:18px 0 22px}
+.hero h1 .hl,.hero h2 .hl{background:var(--lime);padding:0 .12em;border-radius:.18em;display:inline-block;transform:rotate(-2deg);box-shadow:4px 4px 0 var(--ink)}
+.hero h1 .wave{display:inline-block;animation:wave 2.2s ease-in-out infinite;transform-origin:70% 70%}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-10deg)}50%{transform:rotate(8deg)}}
+.typed{font:500 clamp(18px,2.4vw,26px) var(--mono);min-height:1.6em;margin:0 0 28px}
+.typed b{color:var(--blue)}
+.caret{display:inline-block;width:.6ch;height:1.1em;background:var(--pink);vertical-align:-.18em;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero .cta{display:flex;flex-wrap:wrap;gap:16px}
+.sticker{position:absolute;right:-8px;top:-34px;width:112px;height:112px;border-radius:50%;background:var(--sun);border:3px solid var(--ink);display:grid;place-items:center;text-align:center;font:800 15px/1.1 var(--display);transform:rotate(12deg);animation:bob 3.4s ease-in-out infinite;z-index:2;box-shadow:4px 4px 0 var(--ink)}
+@keyframes bob{50%{transform:rotate(-6deg) translateY(-8px)}}
+.term{position:relative;background:var(--ink);color:#E9E6FF;border:3px solid var(--ink);border-radius:22px;box-shadow:10px 10px 0 var(--blue);font:400 14px/1.7 var(--mono)}
+.term .bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid #3a3466}
+.term .bar i{width:12px;height:12px;border-radius:50%;display:block}
+.term .bar span{margin-left:8px;color:#9d97cf;font-size:12px}
+.term .body{padding:16px 18px;min-height:268px}
+.term .row{display:flex;justify-content:space-between;gap:12px;opacity:0;transform:translateX(-10px);transition:.35s}
+.term .row.on{opacity:1;transform:none}
+.term .ok{color:var(--lime)}
+.term .dim{color:#8f89c4}
+.term .sum{display:flex;gap:18px;flex-wrap:wrap;padding:12px 18px 16px;border-top:1px solid #3a3466;align-items:center}
+.term .sum b{color:var(--lime);font-size:16px}
+.term .sum button{margin-left:auto;font:700 12px var(--mono);background:var(--lime);color:var(--ink);border:0;border-radius:99px;padding:7px 14px;cursor:pointer}
+.term .sum button:hover{background:var(--sun)}
+.sample-note{margin-top:28px;font:500 13px var(--mono);color:#4b4577;background:rgba(255,255,255,.7);display:inline-block;padding:6px 12px;border-radius:8px;border:2px dashed var(--ink)}
+@media (max-width:900px){.hero .grid{grid-template-columns:1fr}.sticker{right:6px;top:-40px;width:92px;height:92px;font-size:12px}}
+</style>
+<div class="wrap grid">
+  <div>
+    <span class="tag reveal">Senior Software Developer · Test automation · Bangalore</span>
+    <h1 class="reveal d1">Hey <span class="wave" aria-hidden="true">&#128075;</span> I'm Rudraraju Vasudev Kalyan Varma</h1>
+     <h2>I break software so <span class="hl">users never do.</span></h2>
+    <p class="typed reveal d2" aria-live="off"><span class="pr">$</span> I automate <b id="typed"></b><span class="caret"></span></p>
+    <div class="cta reveal d3">
+      <a class="btn magnetic" href="#work" data-cursor="Go">See my work &darr;</a>
+      <button class="btn alt magnetic" id="openResume" type="button" data-cursor="Open">Resume</button>
+    </div>
+  </div>
+  <div style="position:relative" class="reveal d2">
+    <div class="sticker" aria-hidden="true">Bug hunter since 2021</div>
+    <div class="term" role="img" aria-label="Animated Maven test run: all tests passing">
+      <div class="bar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><span>mvn clean test</span></div>
+      <div class="body" id="termBody"></div>
+      <div class="sum"><span>passed <b id="cPass">0</b></span><span>failed <b id="cFail" style="color:var(--pink)">0</b></span><span>skipped <b id="cFlaky" style="color:var(--sun)">0</b></span><button id="rerun" type="button" data-cursor="Run">&#9654; re-run</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marq" aria-label="Tools I use">
+<style>
+.marq{background:var(--ink);color:var(--bg);border-block:3px solid var(--ink);overflow:hidden;transform:rotate(-1.4deg);margin:10px -20px;padding:16px 0;position:relative;z-index:2}
+.marq .track{display:flex;gap:36px;width:max-content;animation:slide 32s linear infinite}
+.marq:hover .track{animation-play-state:paused}
+.marq span{font:800 clamp(22px,3vw,34px) var(--display);white-space:nowrap;display:flex;align-items:center;gap:36px}
+.marq span::after{content:"";width:16px;height:16px;background:var(--pink);border-radius:50%;display:block}
+.marq span:nth-child(3n)::after{background:var(--lime);border-radius:3px;transform:rotate(45deg)}
+.marq span:nth-child(3n+1)::after{background:var(--sun);clip-path:polygon(50% 0,100% 100%,0 100%);border-radius:0}
+@keyframes slide{to{transform:translateX(-50%)}}
+</style>
+<div class="track" id="track"></div>
+</div>
+
+<!-- STATS -->
+<section style="padding-block:clamp(56px,8vw,90px)">
+<style>
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.stat{background:var(--card);border:3px solid var(--ink);border-radius:22px;padding:22px 22px 20px;box-shadow:6px 6px 0 var(--ink);transition:transform .25s}
+.stat:hover{transform:translateY(-6px) rotate(-1.5deg)}
+.stat:nth-child(1){background:var(--pink)}.stat:nth-child(2){background:var(--sun)}.stat:nth-child(3){background:var(--lime)}.stat:nth-child(4){background:#B9C4FF}
+.stat b{display:block;font:800 clamp(40px,5.5vw,64px) var(--display);letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{font-weight:700;font-size:15px}
+@media (max-width:860px){.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+<div class="wrap stats">
+  <div class="stat reveal"><b data-count="5" data-suffix="+">0</b><span>years in software testing</span></div>
+  <div class="stat reveal d1"><b data-count="60" data-suffix="%+">0</b><span>manual effort cut by automation</span></div>
+  <div class="stat reveal d2"><b data-count="4" data-suffix="">0</b><span>awards: Innovator and Best Performer</span></div>
+  <div class="stat reveal d3"><b data-count="4" data-suffix="">0</b><span>Ping Identity modules covered</span></div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section style="padding-top:0">
+<style>
+.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.about h2{font-size:clamp(36px,5.4vw,68px);letter-spacing:-.025em}
+.about h2 u{text-decoration:none;background:linear-gradient(transparent 62%,var(--pink) 62%)}
+.about p{margin:0 0 16px;max-width:56ch}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chips span{border:2.5px solid var(--ink);background:var(--card);border-radius:99px;padding:6px 14px;font-weight:700;font-size:15px;transition:transform .2s,background .2s}
+.chips span:hover{transform:rotate(-5deg) scale(1.08);background:var(--sun)}
+@media (max-width:860px){.about{grid-template-columns:1fr;gap:24px}}
+</style>
+<div class="wrap about">
+  <h2 class="reveal"><span class="eyebrow"> <b>about</b></span>I turn repetitive checks into <u>reliable automation.</u></h2>
+  <div class="reveal d1">
+    <p>I'm a senior software Developer at Laerdal in Bangalore, working on test automation. I build Selenium and TestNG suites with the Page Object Model, test APIs with Postman and Rest Assured, and keep everything running through Maven, Git and Jenkins.</p>
+    <p>I started in manual testing on travel apps, moved into automation worked in IAM Domain, and now work on Health Care Domain products. I like debugging a failing run, finding out if it's a product bug or a script problem, and fixing the right one.</p>
+    <div class="chips"><span>Debugging detective</span><span>Fast learner</span><span>Team player</span><span>Independent worker</span><span>Clear communicator</span></div>
+  </div>
+</div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+<style>
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+.sec-head h2{font-size:clamp(44px,7vw,92px);letter-spacing:-.03em}
+.sec-head p{margin:0;max-width:36ch;font-weight:500}
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;perspective:1100px}
+.card{position:relative;background:var(--card);border:3px solid var(--ink);border-radius:26px;padding:26px;box-shadow:8px 8px 0 var(--ink);display:flex;flex-direction:column;gap:14px;transition:transform .2s ease-out,box-shadow .2s;transform-style:preserve-3d;will-change:transform;text-decoration:none}
+.card .num{font:700 13px var(--mono);background:var(--ink);color:var(--bg);border-radius:8px;padding:3px 9px;align-self:flex-start}
+.card h3{font-size:34px;letter-spacing:-.02em}
+.card p{margin:0;font-size:16px}
+.card .metric{margin-top:auto;border-radius:16px;padding:14px 16px;border:3px solid var(--ink);font-weight:700;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.card .metric b{font:800 36px var(--display);letter-spacing:-.02em}
+.card:nth-child(1) .metric{background:var(--lime)}.card:nth-child(2) .metric{background:var(--sun)}.card:nth-child(3) .metric{background:#FFB3CF}
+.stack{display:flex;gap:6px;flex-wrap:wrap}
+.stack span{font:400 12px var(--mono);border:2px solid var(--ink);border-radius:6px;padding:2px 8px}
+.card .shine{position:absolute;inset:0;border-radius:23px;pointer-events:none;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.7),transparent 60%);opacity:0;transition:opacity .25s;mix-blend-mode:soft-light}
+.card:hover .shine{opacity:1}
+@media (max-width:960px){.projects{grid-template-columns:1fr}}
+</style>
+<div class="wrap">
+  <div class="sec-head reveal"><div><span class="eyebrow"><b>work</b></span><h2>Projects worked</h2></div><p>3 client projects</p></div>
+  <div class="projects">
+    <a class="card tilt reveal" href="#path" data-cursor="Open"><span class="shine"></span>
+      <span class="num">01 / Healthcare Domain</span><h3>Laerdal</h3>
+      <p>Automation for healthcare domain applications Reduced the manual effort by 80% using Playwright with TypeScript and integrated with CI/CD pipelines. Non Functional testing included performance testing using Jmeter and K6 scripts.</p>
+      <div class="stack"><span>Java</span><span>Selenium</span><span>TestNG</span><span>Rest Assured</span><span>Playwright</span><span>Jmeter</span><span>K6</span></div>
+      <div class="metric"><b>80%</b> of the repeated testing was automated for the new instance </div></a>
+    <a class="card tilt reveal d1" href="#path" data-cursor="Open"><span class="shine"></span>
+      <span class="num">02 / IAM Domain</span><h3>Ping Identity</h3>
+      <p>Automation for identity and access products such as PingOne, PingFederate and PingOne MFA. I work across the API tests, client, shared properties and the automation framework itself.</p>
+      <div class="stack"><span>Java</span><span>Selenium</span><span>TestNG</span><span>Rest Assured</span></div>
+      <div class="metric"><b>3</b> Best Performer Awards Recieved & worked on multitple modules </div></a>
+    <a class="card tilt reveal d2" href="#path" data-cursor="Open"><span class="shine"></span>
+      <span class="num">03 / Travel Domain</span><h3>Collinson Project</h3>
+      <p>Manual testing for Priority Pass, Lounge Key and Lounge Pass. I wrote test cases, joined review meetings and helped migrate legacy code to Java 8.</p>
+      <div class="stack"><span>Manual Testing</span><span>JIRA</span><span>Java 17</span></div>
+      <div class="metric"><b>100+</b> Test Cases Verified Manually</div></a>
+  </div>
+</div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+<style>
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.skill{border:3px solid var(--ink);border-radius:22px;padding:24px;background:var(--card);box-shadow:6px 6px 0 var(--ink)}
+.skill h3{font-size:26px;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.skill h3 i{width:16px;height:16px;border-radius:50%;display:block;background:var(--pink)}
+.skill:nth-child(2) h3 i{background:var(--blue);border-radius:3px}
+.skill:nth-child(3) h3 i{background:var(--lime);clip-path:polygon(50% 0,100% 100%,0 100%);border-radius:0}
+.skill ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.skill li{display:grid;gap:4px;font-weight:700;font-size:15px}
+.skill .meter{height:12px;border:2.5px solid var(--ink);border-radius:99px;overflow:hidden;background:var(--bg)}
+.skill .meter i{display:block;height:100%;width:0;background:var(--pink);border-right:2.5px solid var(--ink);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.skill:nth-child(2) .meter i{background:var(--blue)}.skill:nth-child(3) .meter i{background:var(--lime)}
+.in .meter i{width:var(--w)}
+@media (max-width:960px){.skills{grid-template-columns:1fr}}
+</style>
+<div class="wrap">
+  <div class="sec-head reveal"><div><span class="eyebrow"><b>toolbox</b></span><h2>Toolbox</h2></div><p>The tools and skills I use day to day.</p></div>
+  <div class="skills">
+    <div class="skill reveal"><h3><i></i>Testing</h3><div class="chips"><span>Manual testing</span><span>Automation testing</span><span>Performance testing</span><span>Playwright</span><span>Selenium WebDriver</span><span>TestNG</span><span>Page Object Model</span><span>Data-driven framework</span><span>Hybrid framework</span><span>Regression testing</span></div></div>
+    <div class="skill reveal d1"><h3><i></i>APIs and tracking</h3><div class="chips"><span>Postman</span><span>APIDog</span><span>Rest Assured</span><span>JIRA</span><span>TestRail</span><span>MySQL Server</span><span>Oracle</span></div></div>
+    <div class="skill reveal d2"><h3><i></i>Code and pipelines</h3><div class="chips"><span>Java</span><span>JavaScript</span><span>TypeScript</span><span>Python</span><span>C</span><span>Spring</span><span>Spring Boot</span><span>Maven</span><span>Git</span><span>Jenkins</span><span>GitLab</span></div></div>
+  </div>
+</div>
+</section>
+
+<!-- PATH -->
+<section id="path">
+<style>
+.path{position:relative;display:grid;gap:26px;padding-left:34px}
+.path::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:5px;background:var(--ink);border-radius:5px}
+.step{position:relative;background:var(--card);border:3px solid var(--ink);border-radius:22px;padding:22px 26px;box-shadow:6px 6px 0 var(--ink);display:grid;grid-template-columns:150px 1fr;gap:6px 28px;transition:transform .25s}
+.step:hover{transform:translateX(8px)}
+.step::before{content:"";position:absolute;left:-34px;top:28px;width:26px;height:26px;border-radius:50%;background:var(--pink);border:4px solid var(--ink)}
+.step:nth-child(2)::before{background:var(--sun)}.step:nth-child(3)::before{background:var(--lime)}
+.step time{font:700 14px var(--mono);padding-top:4px}
+.step h3{font-size:28px;letter-spacing:-.01em}
+.step h3 small{font:500 17px var(--body);opacity:.75}
+.step p{margin:6px 0 0;grid-column:2;font-size:16px}
+@media (max-width:700px){.step{grid-template-columns:1fr}.step p{grid-column:1}}
+</style>
+<div class="wrap">
+  <div class="sec-head reveal"><div><span class="eyebrow"><b>path</b></span><h2>The path so far</h2></div><p>From Automating tests manually to automation using AI Agents.</p></div>
+  <div class="path">
+    <div class="step reveal"><time>Dec 2025 &mdash; now</time><h3>Senior Software Developer <small>at Laerdal</small></h3><p>Tested and automated the repeated tasks using AI-driven tools and frameworks to improve efficiency and reduce manual effort. And worked on nonfunctional testing (performance testing) using JMeter and K6 Scripts</p></div>
+    <div class="step reveal"><time>Feb 2023 &mdash; Nov 2025</time><h3>Senior Software Engineer <small>at HCLTech, Ping Identity project</small></h3><p>Pick the test cases worth automating, write Java, TestNG and Selenium scripts with the Page Object Model, test APIs with Postman and Rest Assured, and track bugs in JIRA. Also smoke and regression testing on every build, status reports and review meetings with developers.</p></div>
+    <div class="step reveal"><time>Mar 2021 &mdash; Jan 2023</time><h3>Software Engineer <small>at HCLTech, Collinson project</small></h3><p>Manual testing on Priority Pass, Lounge Key and Lounge Pass. Wrote test cases, did manual and unit testing, and helped move legacy code to Java 8 in a team of four.</p></div>
+    <div class="step reveal"><time>2017</time><h3>B.Tech, Electronics and Communication <small>NRI Institute of Technology</small></h3><p>Worked on various projects and coursework related to electronics and communication, gaining a solid foundation in the field. Also attended various workshops and seminars to enhance practical knowledge and skills.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="padding-bottom:60px">
+<style>
+.cta-box{background:var(--ink);color:var(--bg);border:3px solid var(--ink);border-radius:36px;padding:clamp(34px,7vw,80px);box-shadow:10px 10px 0 var(--pink);text-align:left;position:relative;overflow:hidden}
+.cta-box h2{font-size:clamp(44px,8vw,110px);letter-spacing:-.035em;max-width:11ch}
+.cta-box h2 em{font-style:normal;color:var(--lime)}
+.cta-box p{max-width:46ch;margin:22px 0 30px;color:#cfcaf5}
+.cta-box .row{display:flex;gap:16px;flex-wrap:wrap}
+.cta-box .blob{position:absolute;right:-60px;bottom:-60px;width:260px;height:260px;border-radius:50%;background:var(--pink);opacity:.9;animation:morph 8s ease-in-out infinite}
+.cta-box .blob.two{right:140px;bottom:-110px;width:170px;height:170px;background:var(--sun);animation-delay:-3s}
+@keyframes morph{0%,100%{border-radius:50% 50% 50% 50%;transform:scale(1)}50%{border-radius:38% 62% 55% 45%;transform:scale(1.08) rotate(20deg)}}
+.cta-box > *:not(.blob){position:relative;z-index:1}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,120px);background:var(--lime);border:3px solid var(--ink);border-radius:99px;padding:10px 22px;font-weight:700;z-index:99;transition:transform .35s cubic-bezier(.3,1.5,.5,1);box-shadow:4px 4px 0 var(--ink)}
+.toast.show{transform:translate(-50%,0)}
+footer{padding:20px 0 50px;font:500 14px var(--mono)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{margin-right:18px}
+</style>
+<div class="wrap">
+  <div class="cta-box reveal">
+    <span class="blob"></span><span class="blob two"></span>
+    <span class="eyebrow"><b>contact</b></span><h2>Let's ship <em>quality</em> together.</h2>
+    <p>Interested in test automation or SDET roles? Email me, or call or text on +91 8142939109.</p>
+    <div class="row">
+      <a class="btn lime magnetic" href="mailto:vasudevkalyanvarma15@gmail.com" data-cursor="Mail">Email me</a>
+      <button class="btn alt magnetic" id="copyMail" type="button" data-cursor="Copy">Copy email</button>
+      <a class="btn alt magnetic" href="https://github.com/KalyanRudraraju" target="_blank" rel="noopener" data-cursor="Open">GitHub</a>
+      <a class="btn alt magnetic" href="https://www.linkedin.com/in/vasudev-kalyan-varma/" target="_blank" rel="noopener" data-cursor="Open">LinkedIn</a>
+    </div>
+  </div>
+</div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="flinks"><a href="https://github.com/KalyanRudraraju" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/vasudev-kalyan-varma/" target="_blank" rel="noopener">LinkedIn</a><span>vasudevkalyanvarma15@gmail.com</span></span>
+    <span>Bangalore, India. Built with care, tested twice. &copy; 2027 Rudraraju Vasudev Kalyan Varma</span>
+  </div>
+</footer>
+<div class="rs-back" id="rsBack" hidden>
+  <div class="rs" role="dialog" aria-modal="true" aria-labelledby="rsTitle" id="rsPanel" tabindex="-1">
+    <button class="rs-x" id="rsClose" type="button" aria-label="Close resume">&times;</button>
+    <header class="rs-h">
+      <h2 id="rsTitle">Rudraraju Vasudev Kalyan Varma</h2>
+      <p>Senior Software Engineer, test automation &middot; Bangalore, India</p>
+      <p class="rs-c">vasudevkalyanvarma15@gmail.com &middot; +91 81429 39109</p>
+      <p class="rs-c"><a href="https://github.com/KalyanRudraraju" target="_blank" rel="noopener">GitHub</a> &middot; <a href="https://www.linkedin.com/in/vasudev-kalyan-varma/" target="_blank" rel="noopener">LinkedIn</a></p>
+    </header>
+    <section><h3>Summary</h3><ul>
+      <li>Built and maintained Selenium WebDriver automation scripts with the Page Object Model and TestNG.</li>
+      <li>Automated key UI workflows across multiple modules, improving test coverage and cutting manual effort by 60%+.</li>
+      <li>API testing with Postman and Rest Assured; builds with Maven; continuous integration with Jenkins; code kept in Git.</li>
+      <li>Data-driven and hybrid frameworks using the Page Object Model design pattern.</li>
+      <li>Familiar with every phase of the software development life cycle. Works well independently and in a team, and picks up new products quickly.</li>
+    </ul></section>
+    <section><h3>Skills</h3><dl>
+      <dt>Testing</dt><dd>Manual and automation testing</dd>
+      <dt>Automation</dt><dd>Selenium</dd>
+      <dt>Test management</dt><dd>JIRA, TestRail</dd>
+      <dt>Databases</dt><dd>MySQL Server, Oracle</dd>
+      <dt>CI and build</dt><dd>Jenkins, GitLab, Maven</dd>
+      <dt>API testing</dt><dd>Postman, Rest Assured</dd>
+      <dt>Languages</dt><dd>C, Java, Spring, Spring Boot</dd>
+    </dl></section>
+    <section><h3>Experience</h3>
+      <div class="rs-job"><b>Senior Software Engineer, HCLTech</b><span>March 2021 to present</span></div>
+      <div class="rs-proj"><b>Ping Identity</b> <i>Feb 2023 to present &middot; team of 2 &middot; Bangalore</i>
+        <p>Identity and access management products: PingOne, PingFederate, PingID, PingAccess and PingOne MFA. Modules: P14C-api-tests, V2-client, Automation-Framework, Shared-properties.</p>
+        <ul><li>Choose the test cases to automate and write TestNG and WebDriver scripts in Java with the Page Object Model, checked into Git.</li>
+        <li>API testing with Postman and Rest Assured; update test cases when requirements change.</li>
+        <li>Functional, review and regression testing; log and follow bugs in JIRA until closure, and retest fixes.</li>
+        <li>Smoke test each build, report status to the team lead, review defects with developers and help set up test environments.</li></ul></div>
+      <div class="rs-proj"><b>Collinson</b> <i>Mar 2021 to Jan 2023 &middot; team of 4 &middot; Bangalore</i>
+        <p>Travel experience applications: Priority Pass, Lounge Key and Lounge Pass. Role: manual testing.</p>
+        <ul><li>Studied requirements and system specifications and wrote manual test cases.</li>
+        <li>Manual and unit testing, bug fixing and reviews; helped migrate legacy code to Java 8.</li>
+        <li>Pulled sprint, user story and build information from JIRA and joined review meetings with developers.</li></ul></div>
+    </section>
+    <section><h3>Achievements</h3><ul>
+      <li>R&amp;R Innovator Award, for debugging DV automation failures and triaging them into product bugs and automation fixes.</li>
+      <li>Best Performer Award.</li></ul></section>
+    <section><h3>Education</h3><p>2017 &middot; B.Tech in Electronics and Communication Engineering, NRI Institute of Technology, India</p></section>
+    <section><h3>Languages</h3><p>English, Telugu, Hindi</p></section>
+  </div>
+</div>
+<style id="resume">
+.rs-back{position:fixed;inset:0;z-index:92;background:rgba(5,4,13,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;padding:20px;opacity:0;transition:opacity .25s}
+.rs-back[hidden]{display:none}
+.rs-back.show{opacity:1}
+.rs{position:relative;width:min(760px,100%);max-height:calc(100vh - 40px);overflow:auto;background:#100E26;border:1px solid var(--line);border-radius:22px;padding:clamp(22px,4vw,40px);box-shadow:0 0 80px -20px rgba(39,211,255,.4),0 40px 80px -30px #000;transform:translateY(18px) scale(.98);transition:transform .3s cubic-bezier(.2,.8,.2,1);color:rgba(236,234,255,.92)}
+.rs-back.show .rs{transform:none}
+.rs-x{position:sticky;top:0;float:right;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.08);color:#fff;font-size:24px;line-height:1;cursor:pointer;margin:-8px -8px 0 0}
+.rs-x:hover{background:var(--pink);color:var(--ink)}
+.rs h2{font-size:clamp(24px,3.6vw,34px);margin-bottom:6px}
+.rs-h p{margin:2px 0;font-size:16px}
+.rs-h .rs-c{font:400 14px var(--mono);color:var(--blue)}
+.rs section{padding:0;margin-top:26px}
+.rs h3{font:700 13px var(--mono);letter-spacing:.14em;color:var(--lime);margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.rs ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:16px}
+.rs p{margin:0 0 6px;font-size:16px;line-height:1.55}
+.rs dl{display:grid;grid-template-columns:150px 1fr;gap:6px 16px;margin:0;font-size:16px}
+.rs dt{font:500 13px var(--mono);color:rgba(236,234,255,.6);padding-top:2px}
+.rs dd{margin:0}
+.rs-job{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.rs-job span,.rs-proj i{font:400 13px var(--mono);color:rgba(236,234,255,.6)}
+.rs-proj{margin-bottom:18px}
+.rs-proj>b{color:var(--pink);font-size:17px;margin-right:8px}
+@media (max-width:560px){.rs dl{grid-template-columns:1fr}.rs dt{padding-top:8px}}
+</style>
+<div class="toast" id="toast" role="status">Email copied. Talk soon!</div>
+
+<style id="noir">
+/* Neo-Tokyo night: dark, glassy cards, neon glow instead of chunky outlines */
+:root{--bg:#07060F;--text:#ECEAFF;--line:rgba(255,255,255,.14);--card:#12102A;--pink:#FF4D8D;--lime:#B8FF5C;--blue:#27D3FF;--sun:#FFC247;color-scheme:dark}
+body{color:var(--text)}
+body::after{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px)}
+.tag{background:rgba(184,255,92,.1);color:var(--lime);border:1px solid rgba(184,255,92,.4)}
+.hero h1 .hl,.hero h2 .hl{background:none;color:var(--pink);box-shadow:none;transform:none;padding:0;text-shadow:0 0 30px rgba(255,77,141,.6)}
+.typed b{color:var(--blue);text-shadow:0 0 14px rgba(39,211,255,.5)}
+.sec-head p{opacity:.92;text-shadow:0 1px 12px #07060F}
+.about p{text-shadow:0 1px 14px #07060F}
+.about h2 u{background:linear-gradient(transparent 70%,rgba(255,77,141,.7) 70%)}
+.btn{border:1px solid transparent;color:var(--ink);box-shadow:0 0 28px -4px rgba(255,77,141,.6)}
+.btn:hover{box-shadow:0 0 42px 0 rgba(255,77,141,.8)}
+.btn:active{box-shadow:0 0 14px rgba(255,77,141,.5)}
+.btn.alt{background:rgba(255,255,255,.06);color:var(--text);border-color:var(--line);box-shadow:none}
+.btn.alt:hover{background:rgba(255,255,255,.13);box-shadow:none}
+.btn.lime{box-shadow:0 0 28px -4px rgba(184,255,92,.6)}
+.btn.lime:hover{box-shadow:0 0 42px 0 rgba(184,255,92,.8)}
+.nav{background:rgba(14,12,34,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 12px 34px -12px rgba(0,0,0,.7)}
+.nav a.l:hover{background:rgba(255,255,255,.1)}
+.nav .btn{box-shadow:none;border:0;color:var(--ink)}
+.sticker{width:auto;height:auto;border-radius:99px;padding:7px 16px;transform:none;animation:none;font:700 12px var(--mono);background:rgba(184,255,92,.1);color:var(--lime);border:1px solid var(--lime);box-shadow:0 0 18px rgba(184,255,92,.35);top:-16px;right:14px}
+.term{border:1px solid var(--line);box-shadow:0 0 70px -12px rgba(39,211,255,.4),0 30px 60px -30px #000}
+.marq{transform:none;margin:0;background:rgba(7,6,15,.55);color:var(--text);border-block:1px solid var(--line);backdrop-filter:blur(6px)}
+.stat{background:rgba(255,255,255,.04)!important;border:1px solid var(--line);box-shadow:none;backdrop-filter:blur(8px);color:var(--text)}
+.stat:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.3)}
+.stat:nth-child(1) b{color:var(--pink)}.stat:nth-child(2) b{color:var(--sun)}.stat:nth-child(3) b{color:var(--lime)}.stat:nth-child(4) b{color:var(--blue)}
+.stat b{text-shadow:0 0 24px currentColor}
+.chips span{background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--text)}
+.chips span:hover{background:var(--sun);color:var(--ink);transform:translateY(-2px)}
+.card{background:rgba(18,16,42,.72);border:1px solid var(--line);box-shadow:0 24px 50px -24px rgba(0,0,0,.8);backdrop-filter:blur(10px)}
+.card:hover{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink),0 24px 60px -16px rgba(255,77,141,.4)}
+.card .num{background:rgba(255,255,255,.08);color:var(--lime)}
+.card .metric{background:rgba(255,255,255,.05)!important;border:1px solid var(--line)}
+.card:nth-child(1) .metric b{color:var(--lime)}.card:nth-child(2) .metric b{color:var(--sun)}.card:nth-child(3) .metric b{color:var(--pink)}
+.stack span{border:1px solid var(--line);color:rgba(236,234,255,.85)}
+.skill,.step{background:rgba(18,16,42,.7);border:1px solid var(--line);box-shadow:none;backdrop-filter:blur(10px)}
+.step:hover{border-color:rgba(255,255,255,.3)}
+.path::before{background:linear-gradient(var(--pink),var(--blue));width:3px;left:12px}
+.step::before{border-color:#07060F;box-shadow:0 0 16px 2px rgba(255,255,255,.35)}
+.cta-box{background:linear-gradient(135deg,rgba(255,77,141,.18),rgba(39,211,255,.12)),rgba(12,10,30,.86);color:var(--text);border:1px solid var(--line);box-shadow:0 30px 90px -34px rgba(255,77,141,.6)}
+.cta-box p{color:rgba(236,234,255,.75)}
+.cta-box .blob{opacity:.35;filter:blur(26px)}
+.toast{color:var(--ink);border:0;box-shadow:0 0 30px rgba(184,255,92,.5)}
+#cursor-dot{background:#fff}
+#cursor-ring{border-color:rgba(255,255,255,.85)}
+#cursor-ring.big{background:var(--lime);border-color:var(--lime)}
+#cursor-ring span{color:var(--ink)}
+#cursor-ring.small{background:var(--pink);border-color:var(--pink)}
+footer{color:rgba(236,234,255,.7)}
+</style>
+<style id="type">
+/* Typography for the night-city theme: angular tech display, quiet body, katakana and terminal accents */
+:root{--display:'Chakra Petch',system-ui,sans-serif;--body:'Barlow',system-ui,sans-serif}
+body{font-size:18px;color:rgba(236,234,255,.92)}
+h1,h2,h3{text-transform:uppercase;letter-spacing:.015em;font-weight:700;line-height:1.04;color:#fff}
+h1{font-size:clamp(38px,5.6vw,80px)!important;letter-spacing:.005em!important;text-shadow:0 0 44px rgba(39,211,255,.22)}
+.sec-head h2{font-size:clamp(38px,5.6vw,76px);letter-spacing:.01em}
+.about h2{font-size:clamp(30px,4vw,52px);letter-spacing:.01em}
+.cta-box h2{font-size:clamp(38px,6vw,82px);letter-spacing:.01em;max-width:13ch}
+.card h3{font-size:28px}
+.step h3{font-size:22px}
+.skill h3{font-size:21px}
+.step h3 small{text-transform:none;font-family:var(--body);letter-spacing:0}
+.marq span{letter-spacing:.06em;text-transform:uppercase;font-size:clamp(20px,2.6vw,30px)}
+.nav .logo{font-size:17px;letter-spacing:.06em;text-transform:uppercase}
+.nav a.l{font-family:var(--mono);font-size:13px;letter-spacing:.04em;text-transform:lowercase}
+.btn{font-family:var(--mono);font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+.nav .btn{font-size:12px}
+.tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.typed .pr{color:var(--lime);margin-right:.5ch}
+.stat span{font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;opacity:.85}
+.stat b{font-weight:700}
+.eyebrow{display:block;font:500 13px var(--mono);letter-spacing:.14em;color:var(--blue);text-transform:uppercase;margin-bottom:14px;text-shadow:0 0 14px rgba(39,211,255,.6)}
+.eyebrow b{font-weight:500}
+.cta-box .eyebrow{color:var(--lime);text-shadow:0 0 14px rgba(184,255,92,.55)}
+.card .num,.stack span,.chips span,.step time{font-family:var(--mono)}
+.chips span{font-size:13px;letter-spacing:.03em;font-weight:400}
+.card p,.step p,.about p,.cta-box p{font-size:17px;line-height:1.6}
+.vert{position:fixed;left:14px;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;font:500 11px var(--mono);letter-spacing:.3em;color:rgba(236,234,255,.38);z-index:2;pointer-events:none;white-space:nowrap}
+@media (max-width:1180px){.vert{display:none}}
+footer{font-family:var(--mono);font-size:14px;color:#ECEAFF;background:rgba(7,6,15,.9);border-top:1px solid var(--line);padding:26px 0 34px}
+footer span{opacity:.95}
+.flinks{display:flex;gap:22px;flex-wrap:wrap}
+.flinks a{margin:0;text-decoration:underline;text-underline-offset:4px;color:var(--blue)}
+.flinks a:hover{color:var(--lime)}
+.rs-c a{color:var(--blue)}
+</style>
+<script>
+document.documentElement.classList.add('js');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const COLORS = ['#FF4D8D', '#FFC247', '#B8FF5C', '#27D3FF', '#FFFFFF'];
+
+/* ---------- marquee ---------- */
+const tools = ['Selenium','TestNG','Java','Rest Assured','Postman','Maven','Jenkins','GitLab','Git','JIRA','TestRail','Spring Boot','MySQL','Oracle'];
+$('#track').innerHTML = [...tools, ...tools].map(t => `<span>${t}</span>`).join('');
+
+/* ---------- typing ---------- */
+const phrases = ['UI workflows with Selenium','REST APIs with Rest Assured','builds and checks in Jenkins','identity and access flows','the boring stuff, joyfully'];
+const typedEl = $('#typed');
+if (reduce) { typedEl.textContent = phrases[0]; }
+else {
+  let p = 0, i = 0, del = false;
+  (function tick() {
+    const full = phrases[p];
+    i += del ? -1 : 1;
+    typedEl.textContent = full.slice(0, i);
+    let wait = del ? 35 : 75;
+    if (!del && i === full.length) { del = true; wait = 1400; }
+    else if (del && i === 0) { del = false; p = (p + 1) % phrases.length; wait = 350; }
+    setTimeout(tick, wait);
+  })();
+}
+
+/* ---------- terminal test run ---------- */
+const tests = [
+  ['LoginTest › signs in with valid credentials', 124],
+  ['TokenApiTest › returns token for valid client', 98],
+  ['MfaFlowTest › completes one-time passcode step', 312],
+  ['SessionApiTest › rejects an expired session', 54],
+  ['PolicyPageTest › saves an access policy', 187],
+  ['AppConfigTest › loads shared properties', 41],
+  ['LogoutTest › clears the session cookie', 102],
+];
+const body = $('#termBody'), cPass = $('#cPass');
+let running = false;
+function confetti(x, y, n = 90) {
+  if (reduce) return;
+  const c = $('#fx'), g = c.getContext('2d');
+  const dpr = devicePixelRatio || 1;
+  c.width = innerWidth * dpr; c.height = innerHeight * dpr; g.scale(dpr, dpr);
+  const ps = Array.from({length: n}, () => {
+    const a = Math.random() * Math.PI * 2, s = 4 + Math.random() * 9;
+    return {x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 5, r: 4 + Math.random() * 6, rot: Math.random() * 6, vr: (Math.random() - .5) * .4, col: COLORS[(Math.random() * COLORS.length) | 0], sq: Math.random() > .5};
+  });
+  let f = 0;
+  (function step() {
+    g.clearRect(0, 0, innerWidth, innerHeight);
+    ps.forEach(p => {
+      p.vy += .28; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+      g.save(); g.translate(p.x, p.y); g.rotate(p.rot); g.fillStyle = p.col;
+      p.sq ? g.fillRect(-p.r, -p.r / 2, p.r * 2, p.r) : (g.beginPath(), g.arc(0, 0, p.r / 1.5, 0, 7), g.fill());
+      g.restore();
+    });
+    if (++f < 110) requestAnimationFrame(step); else g.clearRect(0, 0, innerWidth, innerHeight);
+  })();
+}
+function runTests(celebrate) {
+  if (running) return; running = true;
+  body.innerHTML = `<div class="dim">TestNG suite: running ${tests.length} tests</div>` +
+    tests.map(t => `<div class="row"><span><span class="ok">✓</span> ${t[0]}</span><span class="dim">${t[1]}ms</span></div>`).join('');
+  cPass.textContent = '0';
+  const rows = $$('.row', body);
+  if (reduce) { rows.forEach(r => r.classList.add('on')); cPass.textContent = tests.length; running = false; return; }
+  rows.forEach((r, k) => setTimeout(() => { r.classList.add('on'); cPass.textContent = k + 1; }, 500 + k * 420));
+  setTimeout(() => {
+    body.insertAdjacentHTML('beforeend', `<div class="ok" style="margin-top:8px">Tests run: ${tests.length}, Failures: 0, BUILD SUCCESS</div>`);
+    running = false;
+    if (celebrate) { const b = $('#rerun').getBoundingClientRect(); confetti(b.left + b.width / 2, b.top); }
+  }, 600 + tests.length * 420);
+}
+runTests(false);
+$('#rerun').addEventListener('click', () => runTests(true));
+
+/* ---------- scroll reveal, progress, counters ---------- */
+const countUp = el => {
+  const end = +el.dataset.count, suf = el.dataset.suffix || '', t0 = performance.now(), dur = 1500;
+  if (reduce) { el.textContent = end.toLocaleString() + suf; return; }
+  (function f(t) {
+    const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 4);
+    el.textContent = Math.round(end * e).toLocaleString() + suf;
+    if (k < 1) requestAnimationFrame(f);
+  })(t0);
+};
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    const c = $('[data-count]', e.target); if (c) countUp(c);
+    io.unobserve(e.target);
+  }), {threshold: .12, rootMargin: '0px 0px -4% 0px'});
+  $$('.reveal').forEach(el => io.observe(el));
+} else {
+  $$('.reveal').forEach(el => el.classList.add('in'));
+  $$('[data-count]').forEach(countUp);
+}
+const bar = $('#progress');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+}, {passive: true});
+
+/* ---------- cursor, magnetic buttons, tilt ---------- */
+if (fine && !reduce) {
+  document.documentElement.classList.add('has-cursor');
+  const dot = $('#cursor-dot'), ring = $('#cursor-ring'), lab = $('span', ring);
+  let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
+  addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    dot.style.transform = `translate(${mx}px,${my}px)`;
+  });
+  (function loop() {
+    rx += (mx - rx) * .16; ry += (my - ry) * .16;
+    ring.style.transform = `translate(${rx}px,${ry}px)`;
+    requestAnimationFrame(loop);
+  })();
+  document.addEventListener('mouseover', e => {
+    const t = e.target.closest('[data-cursor]');
+    if (t) { lab.textContent = t.dataset.cursor; ring.classList.add('big'); ring.classList.remove('small'); }
+    else if (e.target.closest('a,button,.chips span,.stat')) { ring.classList.add('small'); ring.classList.remove('big'); }
+    else ring.classList.remove('big', 'small');
+  });
+  document.addEventListener('mouseleave', () => ring.style.opacity = 0);
+  document.addEventListener('mouseenter', () => ring.style.opacity = 1);
+
+  $$('.magnetic').forEach(b => {
+    b.addEventListener('mousemove', e => {
+      const r = b.getBoundingClientRect();
+      b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px,${(e.clientY - r.top - r.height / 2) * .35}px)`;
+    });
+    b.addEventListener('mouseleave', () => { b.style.transform = ''; });
+  });
+  $$('.tilt').forEach(c => {
+    c.addEventListener('mousemove', e => {
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.transform = `rotateY(${(x - .5) * 12}deg) rotateX(${(.5 - y) * 12}deg) translateY(-6px)`;
+      c.style.setProperty('--mx', x * 100 + '%'); c.style.setProperty('--my', y * 100 + '%');
+    });
+    c.addEventListener('mouseleave', () => { c.style.transform = ''; });
+  });
+}
+
+/* ---------- in-page links (scroll by script so they work inside the viewer frame) ---------- */
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  const id = a.getAttribute('href').slice(1);
+  const el = id ? document.getElementById(id) : document.body;
+  if (!el) return;
+  e.preventDefault();
+  const top = id && id !== 'top' ? el.getBoundingClientRect().top + scrollY - 76 : 0;
+  scrollTo({top, behavior: reduce ? 'auto' : 'smooth'});
+});
+
+/* ---------- resume viewer ---------- */
+(function () {
+  const back = $('#rsBack'), panel = $('#rsPanel'), openB = $('#openResume');
+  let t;
+  function open() {
+    back.hidden = false; requestAnimationFrame(() => back.classList.add('show'));
+    document.body.style.overflow = 'hidden'; panel.scrollTop = 0; panel.focus();
+  }
+  function close() {
+    back.classList.remove('show'); document.body.style.overflow = '';
+    clearTimeout(t); t = setTimeout(() => { back.hidden = true; }, 260); openB.focus();
+  }
+  openB.addEventListener('click', open);
+  $('#rsClose').addEventListener('click', close);
+  back.addEventListener('click', e => { if (e.target === back) close(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !back.hidden) close(); });
+})();
+
+/* ---------- copy email ---------- */
+const toast = $('#toast');
+$('#copyMail').addEventListener('click', async e => {
+  try { await navigator.clipboard.writeText('vasudevkalyanvarma15@gmail.com'); } catch (_) {}
+  toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2200);
+  const r = e.currentTarget.getBoundingClientRect(); confetti(r.left + r.width / 2, r.top + 10, 70);
+});
+
+/* ---------- neo-Tokyo night: stars, moon, skyline, neon signs, rain ---------- */
+(function () {
+  const c = $('#bg'), g = c.getContext('2d');
+  const small = innerWidth < 700, R = Math.random, mouse = {x: innerWidth / 2, y: innerHeight / 2};
+  let W, H, dpr, CH, layers, neons, stars, drops;
+  addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+  const pick = a => a[(R() * a.length) | 0];
+  function layer(col, hmin, hmax, wmin, wmax, wp, k, withNeon) {
+    const off = document.createElement('canvas'), w = W + 160;
+    off.width = w * dpr; off.height = CH * dpr;
+    const o = off.getContext('2d'); o.scale(dpr, dpr);
+    let x = -20;
+    while (x < w + 40) {
+      const bw = wmin + R() * (wmax - wmin), bh = CH * (hmin + R() * (hmax - hmin));
+      o.fillStyle = col; o.fillRect(x, CH - bh, bw, bh);
+      if (R() < .35) o.fillRect(x + bw / 2, CH - bh - 6 - R() * 20, 2, 26);
+      if (wp) for (let wy = CH - bh + 12; wy < CH - 8; wy += 11) for (let wx = x + 7; wx < x + bw - 9; wx += 9)
+        if (R() < wp) { o.fillStyle = pick(['rgba(255,214,120,.85)', 'rgba(120,230,255,.75)', 'rgba(255,120,180,.7)', 'rgba(255,214,120,.5)']); o.fillRect(wx, wy, 4, 5); }
+      if (withNeon && bw > 55 && R() < .16) neons.push({x: x + bw - 12, y: CH - bh + 22 + R() * bh * .3, h: 34 + R() * 50, col: pick(['#FF4D8D', '#27D3FF', '#B8FF5C']), ph: R() * 9, k});
+      x += bw + R() * 5;
+    }
+    return {off, k};
+  }
+  function build() {
+    dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+    c.width = W * dpr; c.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    CH = Math.min(H * .52, 470); neons = [];
+    layers = [layer('#2a1659', .3, .62, 50, 110, 0, .35, false), layer('#160d3a', .38, .78, 44, 100, .05, .6, false), layer('#07050f', .4, .95, 46, 120, .24, 1, true)];
+    stars = Array.from({length: small ? 60 : 150}, () => ({x: R() * W, y: R() * H * .65, r: .3 + R() * 1.2, ph: R() * 6, sp: .001 + R() * .003}));
+    drops = Array.from({length: small ? 50 : 120}, () => ({x: R() * W, y: R() * H, l: 10 + R() * 16, v: 12 + R() * 10}));
+  }
+  build(); addEventListener('resize', build);
+  function moon() {
+    const x = W * .78, y = H * .2, r = Math.max(36, Math.min(72, W * .08));
+    let gr = g.createRadialGradient(x, y, r * .8, x, y, r * 4.5);
+    gr.addColorStop(0, 'rgba(255,170,215,.35)'); gr.addColorStop(1, 'rgba(255,170,215,0)');
+    g.fillStyle = gr; g.fillRect(x - r * 5, y - r * 5, r * 10, r * 10);
+    g.fillStyle = 'rgba(255,214,235,.42)'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+    g.fillStyle = 'rgba(160,110,170,.28)';
+    [[-.3, -.2, .22], [.25, .1, .16], [-.1, .38, .12], [.38, -.38, .1]].forEach(([a, b, q]) => { g.beginPath(); g.arc(x + a * r, y + b * r, q * r, 0, 7); g.fill(); });
+  }
+  function frame(t) {
+    g.clearRect(0, 0, W, H);
+    stars.forEach(s => { g.globalAlpha = .35 + .65 * (Math.sin(t * s.sp + s.ph) + 1) / 2; g.fillStyle = '#fff'; g.beginPath(); g.arc(s.x, s.y, s.r, 0, 7); g.fill(); });
+    g.globalAlpha = 1; moon();
+    const sy = scrollY, top = H - CH;
+    layers.forEach(L => {
+      const ox = (W / 2 - mouse.x) * .03 * L.k - 80, oy = Math.min(sy * .05 * L.k, 60);
+      g.globalAlpha = .55; g.drawImage(L.off, ox, top + oy, W + 160, CH); g.globalAlpha = 1;
+      if (L.k === 1) neons.forEach((n, i) => {
+        const fl = Math.sin(t / 41 + n.ph * 7) > .96 ? .25 : .75 + .25 * Math.sin(t / 260 + n.ph);
+        g.save(); g.globalAlpha = fl; g.shadowColor = n.col; g.shadowBlur = 20; g.fillStyle = n.col;
+        g.fillRect(n.x + ox, top + oy + n.y, 4, n.h); g.restore();
+      });
+    });
+    const fg = g.createLinearGradient(0, H - CH * .8, 0, H);
+    fg.addColorStop(0, 'rgba(255,77,141,0)'); fg.addColorStop(1, 'rgba(255,77,141,.2)');
+    g.fillStyle = fg; g.fillRect(0, H - CH * .8, W, CH * .8);
+    g.strokeStyle = 'rgba(175,210,255,.3)'; g.lineWidth = 1; g.beginPath();
+    drops.forEach(d => {
+      g.moveTo(d.x, d.y); g.lineTo(d.x - d.l * .18, d.y + d.l);
+      if (!reduce) { d.y += d.v; d.x -= d.v * .18; if (d.y > H) { d.y = -20; d.x = R() * (W + 200); } }
+    });
+    g.stroke();
+    if (fine) {
+      const m = g.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 280);
+      m.addColorStop(0, 'rgba(39,211,255,.13)'); m.addColorStop(1, 'rgba(39,211,255,0)');
+      g.fillStyle = m; g.fillRect(0, 0, W, H);
+    }
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
